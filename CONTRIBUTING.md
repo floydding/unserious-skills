@@ -5,7 +5,8 @@ Thanks for adding a skill! Keep things consistent by following these conventions
 ## Skill structure
 
 - Each skill lives in its own directory under `skills/`.
-- The directory **must** contain a `SKILL.md` file.
+- The directory **must** contain a `SKILL.md` file. Copy the root
+  [`template.md`](template.md) as a starting point.
 - The directory name **must** match the `name` field in the frontmatter.
 - Optional supporting files (scripts, templates, reference docs) may live in the
   same directory.
@@ -48,6 +49,20 @@ Body content...
    ```
 2. Update the "Available skills" table in [README.md](README.md) if you added a skill.
 3. Keep one skill per pull request when possible.
+
+## Installing skills locally
+
+Use [`scripts/install_skills.sh`](scripts/install_skills.sh) to install skills
+into a global skills directory while developing:
+
+```bash
+./scripts/install_skills.sh --list
+./scripts/install_skills.sh --all --target copilot
+./scripts/install_skills.sh coin-flip-decider --dry-run
+```
+
+`--target claude` installs to `~/.claude/skills`; `--target copilot` installs to
+`~/.copilot/skills`. See `--help` for all options.
 
 ## Naming
 

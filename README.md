@@ -37,11 +37,13 @@ Supporting files (scripts, templates, reference docs) may live alongside
 
 ```
 unserious-skills/
+├── template.md                # starting point for a new SKILL.md
 ├── skills/
 │   └── <skill-name>/
 │       └── SKILL.md
 ├── scripts/
-│   └── validate_skills.py     # validates every SKILL.md
+│   ├── validate_skills.py     # validates every SKILL.md
+│   └── install_skills.sh      # installs skills into a global skills dir
 └── .github/workflows/
     └── validate.yml           # CI runs the validator on push/PR
 ```
@@ -49,7 +51,8 @@ unserious-skills/
 ## Adding a skill
 
 1. Create a directory: `skills/<your-skill-name>/`.
-2. Add a `SKILL.md` with valid frontmatter (`name` matching the directory).
+2. Copy [`template.md`](template.md) to `skills/<your-skill-name>/SKILL.md` and
+   fill it in (`name` must match the directory).
 3. Run the validator:
    ```bash
    python3 scripts/validate_skills.py
@@ -57,6 +60,30 @@ unserious-skills/
 4. Open a pull request. CI runs the same validator automatically.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for full conventions.
+
+## Installing skills
+
+Install one or all skills into a global skills directory with
+[`scripts/install_skills.sh`](scripts/install_skills.sh). Choose the target
+agent with `--target` (`claude` → `~/.claude/skills`, `copilot` →
+`~/.copilot/skills`):
+
+```bash
+# List available skills
+./scripts/install_skills.sh --list
+
+# Install everything for Claude (default target)
+./scripts/install_skills.sh --all
+
+# Install specific skills for Copilot
+./scripts/install_skills.sh --target copilot coin-flip-decider rubber-duck-debugger
+
+# Preview without copying
+./scripts/install_skills.sh --all --dry-run
+```
+
+Use `--force` to overwrite an existing install, `--dest <dir>` for a custom
+destination, and `--help` for all options.
 
 ## Available skills
 
