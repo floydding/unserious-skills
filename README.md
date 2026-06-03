@@ -76,7 +76,7 @@ agent with `--target` (`claude` → `~/.claude/skills`, `copilot` →
 ./scripts/install_skills.sh --all
 
 # Install specific skills for Copilot
-./scripts/install_skills.sh --target copilot coin-flip-decider rubber-duck-debugger
+./scripts/install_skills.sh --target copilot exorcise
 
 # Preview without copying
 ./scripts/install_skills.sh --all --dry-run
@@ -89,8 +89,7 @@ destination, and `--help` for all options.
 
 | Skill | Description |
 | ----- | ----------- |
-| [`coin-flip-decider`](skills/coin-flip-decider/SKILL.md) | Make a binary decision by flipping a virtual coin. |
-| [`rubber-duck-debugger`](skills/rubber-duck-debugger/SKILL.md) | Walk through a bug by explaining it to a rubber duck. |
+| [`exorcise`](skills/exorcise/SKILL.md) | Come up with creative message to prevent getting ghosted by someone in the dating scene. |
 
 ## License
 
